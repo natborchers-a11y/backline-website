@@ -51,7 +51,7 @@
   <div class="wrap grid grid-2">
     <!-- ===== LISTING: Suite 141/142 =====-->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/suite-141-142.jpg" alt="Suite 141/142 at 45th Parallel Building"></div>
+      <div class="imgframe has-gallery" data-photos="assets/suite-141-142.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/suite-141-142.jpg" alt="Suite 141/142 at 45th Parallel Building"><span class="photo-count">View larger</span></div>
       <div class="meta">
         <div class="parcel">STREET RETAIL &middot; 2,058 SF</div>
         <h3>Suite 141/142</h3>
@@ -64,7 +64,7 @@
     </div>
     <!-- ===== LISTING: Suite 191 =====-->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/suite-191.jpg" alt="Suite 191 at 45th Parallel Building"></div>
+      <div class="imgframe has-gallery" data-photos="assets/suite-191.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/suite-191.jpg" alt="Suite 191 at 45th Parallel Building"><span class="photo-count">View larger</span></div>
       <div class="meta">
         <div class="parcel">RETAIL / OFFICE / FLEX &middot; 1,107 SF</div>
         <h3>Suite 191</h3>
@@ -77,7 +77,7 @@
     </div>
     <!-- ===== LISTING: Suite 195 =====-->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/suite-195.jpg" alt="Suite 195 at 45th Parallel Building"></div>
+      <div class="imgframe has-gallery" data-photos="assets/suite-195.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/suite-195.jpg" alt="Suite 195 at 45th Parallel Building"><span class="photo-count">View larger</span></div>
       <div class="meta">
         <div class="parcel">RETAIL / OFFICE &middot; 452 SF</div>
         <h3>Suite 195</h3>
@@ -90,7 +90,7 @@
     </div>
     <!-- ===== LISTING: Suite 103 =====-->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/suite-103.jpg" alt="Suite 103 at 45th Parallel Building"></div>
+      <div class="imgframe has-gallery" data-photos="assets/suite-103.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/suite-103.jpg" alt="Suite 103 at 45th Parallel Building"><span class="photo-count">View larger</span></div>
       <div class="meta">
         <div class="parcel">RETAIL / OFFICE / SALON &middot; 250 SF</div>
         <h3>Suite 103</h3>
@@ -112,7 +112,7 @@
   <div class="wrap grid grid-2">
     <!-- ===== LISTING: Suite 108 ===== (copy a block to add, delete a block to remove) -->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/suite-108.jpg" alt="Storage Suite 108 at 1122 Candlewood Dr NE"></div>
+      <div class="imgframe has-gallery" data-photos="assets/suite-108.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/suite-108.jpg" alt="Storage Suite 108 at 1122 Candlewood Dr NE"><span class="photo-count">View larger</span></div>
       <div class="meta">
         <div class="parcel">STORAGE / FLEX &middot; 1,013 SF</div>
         <h3>Suite 108</h3>
@@ -134,7 +134,7 @@
   <div class="wrap grid grid-2">
     <!-- ===== LISTING: 3666 Candlewood Ct ===== -->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/candlewood-3666.jpg" alt="3666 Candlewood Ct flex warehouse with roll up door in Keizer"></div>
+      <div class="imgframe has-gallery" data-photos="assets/candlewood-3666.jpg|assets/candlewood-3666-aerial.jpg|assets/candlewood-3666-115.jpg|assets/candlewood-3666-125.jpg|assets/candlewood-3666-130.jpg|assets/candlewood-3666-140.jpg|assets/candlewood-3666-135.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/candlewood-3666.jpg" alt="3666 Candlewood Ct flex warehouse with roll up door in Keizer"><span class="photo-count">7 photos</span></div>
       <div class="meta">
         <div class="parcel">PRE-LEASING &middot; 1,225 SF</div>
         <h3>3666 Candlewood Ct</h3>
@@ -147,7 +147,7 @@
     </div>
     <!-- ===== LISTING: 3643, 3645 and 3647 Candlewood Ct ===== -->
     <div class="property frame-mark">
-      <div class="imgframe"><img src="assets/candlewood-ct.jpg" alt="Candlewood Ct industrial buildings in Keizer"></div>
+      <div class="imgframe has-gallery" data-photos="assets/candlewood-ct.jpg|assets/candlewood-ct-aerial.jpg|assets/candlewood-ct-street.jpg" role="button" tabindex="0" aria-label="View photos"><img src="assets/candlewood-ct.jpg" alt="Candlewood Ct industrial buildings in Keizer"><span class="photo-count">3 photos</span></div>
       <div class="meta">
         <div class="parcel">PRE-LEASING &middot; AVAILABLE MAR 1, 2027</div>
         <h3>3643, 3645 and 3647 Candlewood Ct</h3>
@@ -209,5 +209,37 @@
   </div>
 </footer>
 
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  var list=[],i=0,title='',lastFocus=null;
+  function show(){img.src=list[i];img.alt=title+' photo '+(i+1);cap.textContent=title+(list.length>1?'  \u00b7  '+(i+1)+' of '+list.length:'');
+    box.classList.toggle('single',list.length<2);}
+  function open(frame){
+    list=frame.getAttribute('data-photos').split('|');i=0;
+    var card=frame.closest('.property');var h=card&&card.querySelector('h3');title=h?h.textContent:'';
+    lastFocus=document.activeElement;box.hidden=false;document.body.style.overflow='hidden';show();box.querySelector('.lb-close').focus();}
+  function close(){box.hidden=true;document.body.style.overflow='';img.src='';if(lastFocus)lastFocus.focus();}
+  function step(d){i=(i+d+list.length)%list.length;show();}
+  document.querySelectorAll('.imgframe.has-gallery').forEach(function(f){
+    f.addEventListener('click',function(){open(f);});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f);}});});
+  box.querySelector('.lb-close').addEventListener('click',close);
+  box.querySelector('.lb-prev').addEventListener('click',function(){step(-1);});
+  box.querySelector('.lb-next').addEventListener('click',function(){step(1);});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){if(box.hidden)return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft'&&list.length>1)step(-1);else if(e.key==='ArrowRight'&&list.length>1)step(1);});
+  var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  box.addEventListener('touchend',function(e){if(x0===null||list.length<2)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)step(dx<0?1:-1);x0=null;});
+})();
+</script>
 </body>
 </html>
